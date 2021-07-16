@@ -44,17 +44,36 @@ between -180 and 180.
 \details{
 See \url{https://nominatim.org/release-docs/develop/api/Reverse/} for additional
 parameters to be passed to \code{custom_query}.
+
+Use the option \code{custom_query = list(zoom = 3)} to adjust the output. Some
+equivalences on terms of zoom:\tabular{rl}{
+   zoom \tab address_detail \cr
+   3 \tab country \cr
+   5 \tab state \cr
+   8 \tab county \cr
+   10 \tab city \cr
+   14 \tab suburb \cr
+   16 \tab major streets \cr
+   17 \tab major and minor streets \cr
+   18 \tab building \cr
+}
 }
 \examples{
 reverse_geo_lite(lat = 40.75728, long = -73.98586)
 
 # Several coordinates
-reverse_geo_lite(lat = c(40.75728, 55.95335), long = c(-73.98586, -3.188375))
+reverse_geo_lite(
+  lat = c(40.75728, 55.95335),
+  long = c(-73.98586, -3.188375)
+)
 
 # With options: zoom to country
 reverse_geo_lite(
-  lat = c(40.75728, 55.95335), long = c(-73.98586, -3.188375),
-  custom_query = list(zoom = 0), verbose = TRUE, full_results = TRUE
+  lat = c(40.75728, 55.95335),
+  long = c(-73.98586, -3.188375),
+  custom_query = list(zoom = 0),
+  verbose = TRUE,
+  full_results = TRUE
 )
 }
 \seealso{
