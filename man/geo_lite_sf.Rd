@@ -51,7 +51,7 @@ A \code{\link[sf:sf]{sf}} object with the results.
 \description{
 This function allows you to geocode addresses and return the corresponding
 spatial object. This function returns the spatial object associated with the
-query using \CRANpkg{sf}, see \code{\link[=geo_lite_sf]{geo_lite_sf()}} for retrieving the data in
+query using \CRANpkg{sf}, see \code{\link[=geo_lite]{geo_lite()}} for retrieving the data in
 \code{\link[tibble:tibble]{tibble}} format.
 
 This function correspond to the \strong{free-form query} search described in the
@@ -104,13 +104,13 @@ if (any(!sf::st_is_empty(sol_poly))) {
 }
 # Several results
 
-Madrid <- geo_lite_sf("Comunidad de Madrid, Spain",
+madrid <- geo_lite_sf("Comunidad de Madrid, Spain",
   limit = 2,
   points_only = FALSE, full_results = TRUE
 )
 
-if (any(!sf::st_is_empty(Madrid))) {
-  ggplot(Madrid) +
+if (any(!sf::st_is_empty(madrid))) {
+  ggplot(madrid) +
     geom_sf(fill = NA)
 }
 }
@@ -122,11 +122,14 @@ if (any(!sf::st_is_empty(Madrid))) {
 Geocoding: 
 \code{\link{geo_address_lookup}()},
 \code{\link{geo_address_lookup_sf}()},
-\code{\link{geo_lite}()}
+\code{\link{geo_lite}()},
+\code{\link{geo_lite_struct}()},
+\code{\link{geo_lite_struct_sf}()}
 
 Get \code{\link[sf:sf]{sf}} objects: 
 \code{\link{bbox_to_poly}()},
 \code{\link{geo_address_lookup_sf}()},
+\code{\link{geo_lite_struct_sf}()},
 \code{\link{reverse_geo_lite_sf}()}
 }
 \concept{geocoding}
